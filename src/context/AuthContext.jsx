@@ -1,6 +1,10 @@
 import { createContext, useContext, useState, useEffect } from 'react';
 import axios from 'axios';
 
+// In production, point directly to your Render backend URL
+// In dev, leave empty so Vite's proxy handles /api/* requests
+axios.defaults.baseURL = import.meta.env.VITE_API_URL || '';
+
 const AuthContext = createContext(null);
 
 export const AuthProvider = ({ children }) => {
