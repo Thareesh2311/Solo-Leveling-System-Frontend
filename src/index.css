@@ -1,0 +1,95 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    background-color: #050508;
+    color: #e2e8f0;
+    font-family: 'Rajdhani', sans-serif;
+    overflow-x: hidden;
+  }
+
+  ::-webkit-scrollbar {
+    width: 4px;
+  }
+  ::-webkit-scrollbar-track { background: #0d0d1a; }
+  ::-webkit-scrollbar-thumb { background: #6366f1; border-radius: 4px; }
+}
+
+@layer components {
+  .glass-panel {
+    @apply bg-portal/40 backdrop-blur-sm border border-mana/20 rounded-xl;
+  }
+
+  .glass-panel-dark {
+    @apply bg-shadow/80 backdrop-blur-sm border border-mana/10 rounded-xl;
+  }
+
+  .rank-badge {
+    @apply font-display font-bold text-xs px-2 py-0.5 rounded border tracking-widest;
+  }
+
+  .rank-E { @apply text-slate-400 border-slate-400/40 bg-slate-400/10; }
+  .rank-D { @apply text-green-400 border-green-400/40 bg-green-400/10; }
+  .rank-C { @apply text-blue-400 border-blue-400/40 bg-blue-400/10; }
+  .rank-B { @apply text-purple-400 border-purple-400/40 bg-purple-400/10; }
+  .rank-A { @apply text-amber-400 border-amber-400/40 bg-amber-400/10; }
+  .rank-S { @apply text-red-400 border-red-400/40 bg-red-400/10; }
+
+  .btn-primary {
+    @apply bg-mana hover:bg-mana-light text-white font-body font-semibold px-6 py-2.5 rounded-lg transition-all duration-200 hover:shadow-lg hover:shadow-mana/30 active:scale-95 tracking-wide;
+  }
+
+  .btn-ghost {
+    @apply border border-mana/30 text-mana-light hover:bg-mana/10 font-body font-semibold px-6 py-2.5 rounded-lg transition-all duration-200;
+  }
+
+  .stat-bar-bg {
+    @apply h-2 rounded-full bg-void/80 overflow-hidden;
+  }
+
+  .xp-bar {
+    @apply h-full rounded-full transition-all duration-700 ease-out;
+    background: linear-gradient(90deg, #6366f1, #a855f7, #6366f1);
+    background-size: 200% 100%;
+    animation: shimmer 2s linear infinite;
+  }
+
+  .glow-text {
+    text-shadow: 0 0 20px currentColor, 0 0 40px currentColor;
+  }
+
+  .portal-bg {
+    background: radial-gradient(ellipse at center, #1a1a3e 0%, #0d0d1a 50%, #050508 100%);
+  }
+}
+
+/* Particle / grid background */
+.grid-bg {
+  background-image: 
+    linear-gradient(rgba(99, 102, 241, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(99, 102, 241, 0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Shimmer animation for XP bar */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+/* Level up flash */
+@keyframes levelUpFlash {
+  0% { opacity: 0; transform: scale(0.5); }
+  50% { opacity: 1; transform: scale(1.1); }
+  100% { opacity: 0; transform: scale(1); }
+}
+
+.level-up-flash {
+  animation: levelUpFlash 2s ease-out forwards;
+}
